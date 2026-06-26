@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <title>Patient Registration</title>
+
+    <style>
+
+        body{
+            font-family: Arial;
+            background:#f4f6f9;
+        }
+
+        .container{
+            width:400px;
+            margin:80px auto;
+            background:white;
+            padding:30px;
+            border-radius:10px;
+        }
+
+        input{
+            width:100%;
+            padding:10px;
+            margin-top:10px;
+            margin-bottom:20px;
+        }
+
+        button{
+            width:100%;
+            padding:10px;
+            background:#1976d2;
+            color:white;
+            border:none;
+        }
+
+        .error{
+            color:red;
+            margin-bottom:15px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Patient Registration</h2>
+
+    <div class="error"
+         th:if="${error}"
+         th:text="${error}">
+    </div>
+
+    <form th:action="@{/savePatient}"
+          th:object="${patient}"
+          method="post">
+
+        <label>Name</label>
+
+        <input type="text"
+               th:field="*{name}"
+               required>
+
+        <label>Email</label>
+
+        <input type="email"
+               th:field="*{email}"
+               required>
+
+        <label>Password</label>
+
+        <input type="password"
+               th:field="*{password}"
+               required>
+
+        <button type="submit">
+
+            Register
+
+        </button>
+
+    </form>
+
+</div>
+
+</body>
+</html>

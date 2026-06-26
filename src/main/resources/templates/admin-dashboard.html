@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <title>Admin Dashboard</title>
+
+    <style>
+
+        body{
+            font-family: Arial;
+            background:#f4f6f9;
+        }
+
+        .container{
+            width:90%;
+            margin:30px auto;
+            background:white;
+            padding:30px;
+            border-radius:10px;
+        }
+
+        .cards{
+            display:flex;
+            gap:20px;
+            margin-bottom:40px;
+        }
+
+        .card{
+            flex:1;
+            background:#1976d2;
+            color:white;
+            padding:20px;
+            border-radius:10px;
+            text-align:center;
+        }
+
+        .card h2{
+            margin:0;
+            font-size:35px;
+        }
+
+        .search-form{
+            margin-bottom:30px;
+        }
+
+        .search-form input{
+            padding:10px;
+            width:250px;
+        }
+
+        .search-form button{
+            padding:10px 15px;
+            background:#1976d2;
+            color:white;
+            border:none;
+        }
+
+        table{
+            width:100%;
+            border-collapse:collapse;
+            margin-top:20px;
+            margin-bottom:40px;
+        }
+
+        table, th, td{
+            border:1px solid #ccc;
+        }
+
+        th{
+            background:#1976d2;
+            color:white;
+        }
+
+        th, td{
+            padding:10px;
+            text-align:center;
+        }
+
+        .logout-btn{
+            display:inline-block;
+            margin-bottom:20px;
+            background:red;
+            color:white;
+            padding:10px 15px;
+            text-decoration:none;
+            border-radius:5px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>
+
+        Welcome Admin,
+        <span th:text="${adminName}"></span>
+
+    </h1>
+
+    <a class="logout-btn"
+       th:href="@{/logout}">
+
+        Logout
+
+    </a>
+
+    <div class="cards">
+
+        <div class="card">
+
+            <h2 th:text="${totalDoctors}"></h2>
+
+            <p>Total Doctors</p>
+
+        </div>
+
+        <div class="card">
+
+            <h2 th:text="${totalPatients}"></h2>
+
+            <p>Total Patients</p>
+
+        </div>
+
+        <div class="card">
+
+            <h2 th:text="${totalAppointments}"></h2>
+
+            <p>Total Appointments</p>
+
+        </div>
+
+    </div>
+
+    <form class="search-form"
+          method="get"
+          th:action="@{/admin/dashboard}">
+
+        <input type="date"
+               name="date">
+
+        <button type="submit">
+
+            Search Appointments
+
+        </button>
+
+    </form>
+
+    <h2>Doctors</h2>
+
+    <table>
+
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Specialization</th>
+        </tr>
+
+        <tr th:each="doctor : ${doctors}">
+
+            <td th:text="${doctor.id}"></td>
+            <td th:text="${doctor.name}"></td>
+            <td th:text="${doctor.email}"></td>
+            <td th:text="${doctor.specialization}"></td>
+
+        </tr>
+
+    </table>
+
+    <h2>Patients</h2>
+
+    <table>
+
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+        </tr>
+
+        <tr th:each="patient : ${patients}">
+
+            <td th:text="${patient.id}"></td>
+            <td th:text="${patient.name}"></td>
+            <td th:text="${patient.email}"></td>
+
+        </tr>
+
+    </table>
+
+    <h2>Appointments</h2>
+
+    <table>
+
+        <tr>
+            <th>ID</th>
+            <th>Doctor</th>
+            <th>Patient</th>
+            <th>Date</th>
+            <th>Time</th>
+            <th>Status</th>
+        </tr>
+
+        <tr th:each="appointment : ${appointments}">
+
+            <td th:text="${appointment.id}"></td>
+
+            <td th:text=
+                        "${appointment.doctor.name}">
+            </td>
+
+            <td th:text=
+                        "${appointment.patient.name}">
+            </td>
+
+            <td th:text=
+                        "${appointment.appointmentDate}">
+            </td>
+
+            <td th:text=
+                        "${appointment.appointmentTime}">
+            </td>
+
+            <td th:text=
+                        "${appointment.status}">
+            </td>
+
+        </tr>
+
+    </table>
+
+</div>
+
+</body>
+</html>

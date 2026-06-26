@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+<title>Login</title>
+
+<style>
+
+body{
+    font-family:Arial;
+    background:#f2f4f7;
+}
+
+.container{
+    width:400px;
+    margin:100px auto;
+    background:white;
+    padding:40px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+input{
+    width:100%;
+    padding:12px;
+    margin-top:10px;
+    margin-bottom:20px;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    background:#007bff;
+    color:white;
+    border:none;
+    border-radius:5px;
+}
+
+.error{
+    color:red;
+    text-align:center;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1 align="center">Login</h1>
+
+<form th:action="@{/login}" method="post">
+
+<label>Email</label>
+
+<input type="text"
+       name="username"
+       required>
+
+<label>Password</label>
+
+<input type="password"
+       name="password"
+       required>
+
+<button type="submit">
+Login
+</button>
+
+</form>
+
+<div th:if="${param.error}" class="error">
+
+Invalid Email or Password
+
+</div>
+
+</div>
+
+</body>
+
+</html>

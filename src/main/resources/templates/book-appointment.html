@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <title>Book Appointment</title>
+
+    <style>
+
+        body{
+            font-family: Arial;
+            background:#f4f4f4;
+        }
+
+        .container{
+            width:500px;
+            margin:50px auto;
+            background:white;
+            padding:30px;
+            border-radius:10px;
+        }
+
+        input{
+            width:100%;
+            padding:10px;
+            margin-top:10px;
+            margin-bottom:20px;
+            box-sizing:border-box;
+        }
+
+        #doctorSelect,
+        #slotSelect{
+            width:100%;
+            padding:10px;
+            margin-top:10px;
+            margin-bottom:20px;
+            box-sizing:border-box;
+        }
+
+        button{
+            background:#007bff;
+            color:white;
+            border:none;
+            padding:10px 20px;
+            cursor:pointer;
+        }
+
+        .search-btn{
+            margin-bottom:20px;
+        }
+
+        .error{
+            color:red;
+            margin-bottom:15px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Book Appointment</h2>
+
+    <div class="error"
+         th:if="${error}"
+         th:text="${error}">
+    </div>
+
+    <form method="get"
+          th:action="@{/patient/book}">
+
+        <label>Search by Specialization</label>
+
+        <input type="text"
+               name="specialization"
+               placeholder="Cardiologist">
+
+        <button class="search-btn"
+                type="submit">
+
+            Search
+
+        </button>
+
+    </form>
+
+    <form
+            th:action="@{/patient/saveAppointment}"
+            th:object="${appointment}"
+            method="post">
+
+        <label>Select Doctor</label>
+
+        <select name="doctorId"
+                id="doctorSelect">
+
+            <option
+                    th:each="doctor : ${doctors}"
+                    th:value="${doctor.id}"
+                    th:text=
+                            "${doctor.name + ' - ' + doctor.specialization}">
+            </option>
+
+        </select>
+
+        <label>Appointment Date</label>
+
+        <input
+                type="date"
+                th:field="*{appointmentDate}"
+                id="appointmentDate"
+                required>
+
+        <label>Available Slots</label>
+
+        <select th:field="*{appointmentTime}"
+                id="slotSelect"
+                required>
+
+            <option value="">
+                Select Available Slot
+            </option>
+
+        </select>
+
+        <button type="submit">
+            Book Appointment
+        </button>
+
+    </form>
+
+</div>
+
+<script>
+
+    const doctorSelect =
+        document.getElementById("doctorSelect");
+
+    const appointmentDate =
+        document.getElementById("appointmentDate");
+
+    const slotSelect =
+        document.getElementById("slotSelect");
+
+    async function loadSlots() {
+
+        const doctorId =
+            doctorSelect.value;
+
+        const date =
+            appointmentDate.value;
+
+        if (!doctorId || !date) {
+            return;
+        }
+
+        const url =
+            "/patient/getSlots?doctorId="
+            + doctorId
+            + "&date="
+            + date;
+
+        const response =
+            await fetch(url);
+
+        const slots =
+            await response.json();
+
+        slotSelect.innerHTML =
+            '<option value="">Select Available Slot</option>';
+
+        slots.forEach(function(slot) {
+
+            const option =
+                document.createElement("option");
+
+            option.value =
+                slot.availableTime;
+
+            option.text =
+                slot.availableTime;
+
+            slotSelect.appendChild(option);
+        });
+    }
+
+    doctorSelect.addEventListener(
+        "change",
+        loadSlots);
+
+    appointmentDate.addEventListener(
+        "change",
+        loadSlots);
+
+</script>
+
+</body>
+</html>

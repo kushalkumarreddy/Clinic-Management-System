@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+<title>Clinic Management System</title>
+
+<style>
+
+body{
+    font-family:Arial;
+    background:#f2f4f7;
+}
+
+.container{
+    width:500px;
+    margin:120px auto;
+    background:white;
+    padding:40px;
+    border-radius:10px;
+    text-align:center;
+    box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+.btn{
+    display:block;
+    width:250px;
+    margin:20px auto;
+    padding:15px;
+    background:#007bff;
+    color:white;
+    text-decoration:none;
+    border-radius:5px;
+}
+
+.patient{
+    background:#ff9800;
+}
+
+.doctor{
+    background:#4caf50;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Clinic Management System</h1>
+
+<a href="/login" class="btn">
+Login
+</a>
+
+<a href="/register" class="btn patient">
+Patient Registration
+</a>
+
+<a href="/doctorRegister" class="btn doctor">
+Doctor Registration
+</a>
+
+</div>
+
+</body>
+
+</html>

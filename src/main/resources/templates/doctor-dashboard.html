@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <title>Doctor Dashboard</title>
+
+    <style>
+
+        body{
+            font-family:Arial;
+            background:#f4f6f9;
+        }
+
+        .container{
+            width:90%;
+            margin:50px auto;
+            background:white;
+            padding:30px;
+            border-radius:10px;
+        }
+
+        table{
+            width:100%;
+            border-collapse:collapse;
+            margin-top:20px;
+            margin-bottom:40px;
+        }
+
+        table, th, td{
+            border:1px solid #ccc;
+        }
+
+        th{
+            background:#1976d2;
+            color:white;
+        }
+
+        th, td{
+            padding:12px;
+            text-align:center;
+        }
+
+        input{
+            width:100%;
+            padding:10px;
+            margin-top:10px;
+            margin-bottom:20px;
+        }
+
+        button{
+            background:#1976d2;
+            color:white;
+            border:none;
+            padding:10px 20px;
+            cursor:pointer;
+        }
+
+        .complete-btn{
+            background:green;
+            color:white;
+            padding:8px 12px;
+            text-decoration:none;
+            border-radius:5px;
+        }
+
+        .cancel-btn{
+            background:red;
+            color:white;
+            padding:8px 12px;
+            text-decoration:none;
+            border-radius:5px;
+        }
+
+        .logout-btn{
+            display:inline-block;
+            margin-bottom:20px;
+            background:red;
+            color:white;
+            padding:10px 15px;
+            text-decoration:none;
+            border-radius:5px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>
+
+        Welcome Dr.
+        <span th:text="${doctorName}"></span>
+
+    </h1>
+
+    <a class="logout-btn"
+       th:href="@{/logout}">
+
+        Logout
+
+    </a>
+
+    <h2>Add Availability Slot</h2>
+
+    <form th:action="@{/doctor/addAvailability}"
+          th:object="${availability}"
+          method="post">
+
+        <label>Date</label>
+
+        <input type="date"
+               th:field="*{availableDate}"
+               required>
+
+        <label>Time</label>
+
+        <input type="time"
+               th:field="*{availableTime}"
+               required>
+
+        <button type="submit">
+
+            Add Slot
+
+        </button>
+
+    </form>
+
+    <h2>Available Slots</h2>
+
+    <table>
+
+        <tr>
+
+            <th>Date</th>
+            <th>Time</th>
+
+        </tr>
+
+        <tr th:each="slot : ${availabilityList}">
+
+            <td th:text="${slot.availableDate}">
+            </td>
+
+            <td th:text="${slot.availableTime}">
+            </td>
+
+        </tr>
+
+    </table>
+
+    <h2>Booked Appointments</h2>
+
+    <table>
+
+        <tr>
+
+            <th>Patient</th>
+            <th>Date</th>
+            <th>Time</th>
+            <th>Status</th>
+            <th>Actions</th>
+
+        </tr>
+
+        <tr th:each="appointment : ${appointments}">
+
+            <td th:text=
+                        "${appointment.patient.name}">
+            </td>
+
+            <td th:text=
+                        "${appointment.appointmentDate}">
+            </td>
+
+            <td th:text=
+                        "${appointment.appointmentTime}">
+            </td>
+
+            <td th:text=
+                        "${appointment.status}">
+            </td>
+
+            <td>
+
+                <a class="complete-btn"
+
+                   th:href=
+                           "@{/doctor/complete/{id}
+                           (id=${appointment.id})}">
+
+                    Complete
+
+                </a>
+
+                <a class="cancel-btn"
+
+                   th:href=
+                           "@{/doctor/cancel/{id}
+                           (id=${appointment.id})}">
+
+                    Cancel
+
+                </a>
+
+            </td>
+
+        </tr>
+
+    </table>
+
+</div>
+
+</body>
+</html>

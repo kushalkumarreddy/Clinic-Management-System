@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <title>Patient Dashboard</title>
+
+    <style>
+
+        body{
+            font-family: Arial;
+            background:#f4f6f9;
+        }
+
+        .container{
+            width:80%;
+            margin:50px auto;
+            background:white;
+            padding:30px;
+            border-radius:10px;
+        }
+
+        table{
+            width:100%;
+            border-collapse:collapse;
+            margin-top:20px;
+        }
+
+        table, th, td{
+            border:1px solid #ccc;
+        }
+
+        th{
+            background:#1976d2;
+            color:white;
+        }
+
+        th, td{
+            padding:12px;
+            text-align:center;
+        }
+
+        .btn{
+            display:inline-block;
+            margin-top:20px;
+            margin-right:10px;
+            background:#1976d2;
+            color:white;
+            padding:10px 15px;
+            text-decoration:none;
+            border-radius:5px;
+        }
+
+        .logout-btn{
+            background:red;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>
+
+        Welcome,
+        <span th:text="${patientName}"></span>
+
+    </h1>
+
+    <a class="btn"
+       th:href="@{/patient/book}">
+
+        Book Appointment
+
+    </a>
+
+    <a class="btn logout-btn"
+       th:href="@{/logout}">
+
+        Logout
+
+    </a>
+
+    <h2>Your Appointments</h2>
+
+    <table>
+
+        <tr>
+
+            <th>Doctor</th>
+            <th>Date</th>
+            <th>Time</th>
+            <th>Status</th>
+
+        </tr>
+
+        <tr th:each="appointment : ${appointments}">
+
+            <td th:text=
+                        "${appointment.doctor.name}">
+            </td>
+
+            <td th:text=
+                        "${appointment.appointmentDate}">
+            </td>
+
+            <td th:text=
+                        "${appointment.appointmentTime}">
+            </td>
+
+            <td th:text=
+                        "${appointment.status}">
+            </td>
+
+        </tr>
+
+    </table>
+
+</div>
+
+</body>
+</html>
